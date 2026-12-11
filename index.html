@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#14060d">
+  <title>🎠 La Cajita de Música & Carrusel de Cristal • Para Mi Niña Hermosa ❤️</title>
+
+  <!-- Tipografía Romántica de Porcelana & Oro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <!-- ============================================================
+       PANTALLA DE BIENVENIDA: PORTAL DE LA CAJITA DE MÚSICA
+       ============================================================ -->
+  <section id="intro-portal" class="intro-portal" aria-label="Bienvenida">
+    <canvas id="portalCanvas" class="portal-canvas"></canvas>
+    <div class="portal-radial-glow"></div>
+
+    <div class="portal-card">
+      <div class="portal-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>CAJITA DE MÚSICA ETERNA • PARA MI NIÑA HERMOSA</span>
+        <span class="eyebrow-line"></span>
+      </div>
+
+      <h1 class="portal-title">
+        Una Melodía Que Dice <br>
+        <span class="portal-script">Te Amo Muchísimo</span>
+      </h1>
+
+      <p class="portal-quote">
+        «Si pudiera guardar todo lo bonito que siento por ti en un solo lugar, sería en esta
+        <strong>Cajita de Música de Cristal</strong>: cada vuelta, cada mariposa y cada nota
+        llevan todo el amor que tengo para ti, mi niña hermosa.»
+      </p>
+
+      <div class="portal-seal-wrap">
+        <button id="enter-box-btn" class="portal-key-btn" aria-label="Abrir la Cajita de Música">
+          <span class="key-ring ring-outer"></span>
+          <span class="key-ring ring-pearl"></span>
+          <span class="key-ring ring-inner"></span>
+          <span class="key-btn-core">
+            <span class="key-btn-emblem">🗝️🎠</span>
+            <span class="key-btn-label">Abrir Cajita</span>
+            <span class="key-btn-sub">🎵 Sube el volumen para escuchar</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="portal-footer">
+        <span>✨ Toca la llave dorada para comenzar</span>
+        <span class="sep">•</span>
+        <span>Hecho con todo mi corazón por Jose para ti ❤️</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LIENZOS PRINCIPALES: ESCENA 3D + PARTÍCULAS Y MARIPOSAS 2D
+       ============================================================ -->
+  <canvas id="carouselCanvas"></canvas>
+  <canvas id="overlayCanvas"></canvas>
+  <div class="velvet-vignette"></div>
+
+  <!-- ============================================================
+       HUD SUPERIOR (ADAPTADO PARA CELULAR Y PC)
+       ============================================================ -->
+  <header class="hud-top" id="hud-top">
+    <div class="hud-left">
+      <div class="brand-pill">
+        <span class="brand-emblem">🎠</span>
+        <div class="brand-info">
+          <span class="brand-title">Cajita de Cristal</span>
+          <span class="brand-sub">Para Mi Niña Hermosa ❤️</span>
+        </div>
+      </div>
+
+      <div class="audio-pill">
+        <button id="music-toggle-btn" class="audio-btn" title="Reproducir / Pausar música" aria-label="Música">
+          <span id="music-icon">▶</span>
+        </button>
+        <div class="waveform" id="waveform">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span class="audio-status" id="audio-status-text">Melodía</span>
+        <button id="sfx-toggle-btn" class="sfx-btn active" title="Activar o silenciar notas de cajita musical" aria-label="Efectos musicales">
+          🔔
+        </button>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="open-scenes-drawer-btn" class="progress-pill" title="Ver las 8 Joyas del Carrusel">
+        <span class="progress-icon">💎</span>
+        <span class="progress-label">Joyas</span>
+        <strong id="scenes-found-count">0</strong><span class="progress-total">/8</span>
+      </button>
+
+      <div class="camera-switcher" role="group" aria-label="Vistas del carrusel 3D">
+        <button class="cam-mode-btn active" data-mode="carousel" title="Vista completa del Carrusel">Carrusel</button>
+        <button class="cam-mode-btn" data-mode="heart" title="Acercarse al Corazón de Cristal">Corazón</button>
+        <button class="cam-mode-btn" data-mode="dome" title="Vista desde la Cúpula y Mariposas">Cúpula</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Indicador de Interacción -->
+  <div class="interaction-hint" id="interaction-hint">
+    <span id="hint-message">🎠 Desliza para girar el carrusel • Toca las 8 joyas de cristal para abrir sus recuerdos</span>
+  </div>
+
+  <!-- ============================================================
+       DOCK INFERIOR (5 EXPERIENCIAS ROMÁNTICAS)
+       ============================================================ -->
+  <nav class="bottom-dock" id="bottom-dock" aria-label="Experiencias de la Cajita de Música">
+    <button id="btn-tour" class="dock-btn" title="Recorrido guiado por las 8 Joyas">
+      <span class="dock-icon">🎠</span>
+      <span class="dock-label">Recorrido</span>
+    </button>
+    <button id="btn-windup" class="dock-btn accent-gold" title="Dale cuerda a la llave dorada del amor">
+      <span class="dock-icon">🗝️</span>
+      <span class="dock-label">Dar Cuerda</span>
+    </button>
+    <button id="btn-butterflies" class="dock-btn accent-rose" title="Libera mariposas con razones por las que te amo">
+      <span class="dock-icon">🦋</span>
+      <span class="dock-label">Mariposas</span>
+    </button>
+    <button id="btn-book" class="dock-btn" title="Abre nuestro Libro Pop-Up y carta de amor">
+      <span class="dock-icon">📖</span>
+      <span class="dock-label">Nuestro Libro</span>
+    </button>
+    <button id="btn-wish" class="dock-btn" title="Lluvia de pétalos y deseos para nosotros">
+      <span class="dock-icon">🌸</span>
+      <span class="dock-label">Te Amo +</span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       PANEL LATERAL: ÍNDICE DE LAS 8 JOYAS DEL CARRUSEL
+       ============================================================ -->
+  <aside id="scenes-drawer" class="scenes-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker">TESOROS DE NUESTRA CAJITA</span>
+        <h3>8 Joyas De Nuestro Amor</h3>
+      </div>
+      <button id="close-drawer-btn" class="icon-close-btn" aria-label="Cerrar">&times;</button>
+    </div>
+    <p class="drawer-desc">Cada figura del carrusel guarda una ilustración única y algo hermoso que siento por ti. Toca una para viajar hacia ella.</p>
+    <button id="drawer-autotour-btn" class="drawer-tour-btn">🎠 Iniciar Paseo Musical</button>
+    <div id="scenes-list" class="scenes-list"></div>
+  </aside>
+
+  <!-- ============================================================
+       MODAL 1: JOYA / ESCENA DEL CARRUSEL (ILUSTRACIÓN + DEDICATORIA)
+       ============================================================ -->
+  <div id="scene-modal" class="music-modal" aria-hidden="true">
+    <div class="modal-scrim" data-close="scene-modal"></div>
+    <div class="modal-surface scene-surface">
+      <button class="modal-close-x" data-close="scene-modal" aria-label="Cerrar">&times;</button>
+
+      <div class="scene-grid">
+        <div class="scene-art-frame">
+          <div class="scene-chip" id="scene-modal-tag">🎠 Joya I de VIII</div>
+          <img id="scene-modal-img" src="" alt="Ilustración de la Cajita de Música">
+          <div class="scene-gold-glint"></div>
+        </div>
+
+        <div class="scene-content">
+          <span class="scene-era" id="scene-modal-era">✦ Primera Nota</span>
+          <h2 class="scene-title" id="scene-modal-title">Título</h2>
+          <div class="scene-divider"></div>
+          <p class="scene-desc" id="scene-modal-desc"></p>
+
+          <div class="scene-actions">
+            <button id="prev-scene-btn" class="ghost-btn">← Anterior</button>
+            <button id="chime-scene-btn" class="rose-btn">🎵 Tocar Nota</button>
+            <button id="next-scene-btn" class="ghost-btn">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 2: DAR CUERDA AL CARRUSEL (LLAVE DORADA + MELODÍA)
+       ============================================================ -->
+  <div id="windup-modal" class="music-modal" aria-hidden="true">
+    <div class="modal-scrim" data-close="windup-modal"></div>
+    <div class="modal-surface windup-surface">
+      <button class="modal-close-x" data-close="windup-modal" aria-label="Cerrar">&times;</button>
+
+      <div class="modal-head">
+        <span class="modal-kicker">MECANISMO DE PORCELANA Y ORO</span>
+        <h2>🗝️ Dar Cuerda a Nuestro Amor</h2>
+        <p class="modal-sub">Toca o mantén presionada la llave dorada para escuchar la cajita musical y hacer girar el carrusel más rápido.</p>
+      </div>
+
+      <div class="windup-arena">
+        <div class="windup-gauge-ring">
+          <svg class="windup-progress-svg" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="gauge-track" cx="110" cy="110" r="96"></circle>
+            <circle id="windup-progress-circle" class="gauge-fill" cx="110" cy="110" r="96"></circle>
+          </svg>
+          <button id="windup-key-btn" class="windup-key-btn" aria-label="Girar llave de la cajita musical">
+            <span id="windup-key-icon" class="windup-key-icon">🗝️</span>
+            <span class="windup-key-text">Girar Llave</span>
+          </button>
+        </div>
+
+        <div class="windup-readout">
+          <div class="windup-stats-row">
+            <span>Cuerda del Amor: <strong id="windup-percent">25%</strong></span>
+            <span class="windup-stage-pill" id="windup-stage-pill">Melodía Suave</span>
+          </div>
+          <div class="windup-quote-box">
+            <h3 id="windup-stage-title">Cuando empezó nuestra melodía</h3>
+            <p id="windup-stage-quote">«Una sola nota bastó para que mi corazón supiera que tú eras especial, mi niña hermosa.»</p>
+          </div>
+        </div>
+
+        <div class="windup-actions">
+          <button id="windup-auto-melody-btn" class="primary-gold-btn">🎶 Tocar Melodía Completa</button>
+          <button id="windup-max-btn" class="ghost-btn">∞ Cuerda Infinita</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 3: EL JARDÍN DE MARIPOSAS (RAZONES POR LAS QUE LA AMAS)
+       ============================================================ -->
+  <div id="butterflies-modal" class="music-modal" aria-hidden="true">
+    <div class="modal-scrim" data-close="butterflies-modal"></div>
+    <div class="modal-surface butterflies-surface">
+      <button class="modal-close-x" data-close="butterflies-modal" aria-label="Cerrar">&times;</button>
+
+      <div class="modal-head">
+        <span class="modal-kicker">ALAS DE CRISTAL Y LUZ</span>
+        <h2>🦋 Mariposas Que Llevan Mi Amor</h2>
+        <p class="modal-sub">Toca una mariposa para liberarla en nuestra cajita 3D y leer una razón por la que te amo muchísimo.</p>
+      </div>
+
+      <div class="butterfly-arena">
+        <div class="butterfly-stage">
+          <button id="release-butterfly-btn" class="release-butterfly-btn" aria-label="Liberar mariposa de cristal">
+            <span class="bf-aura a1"></span>
+            <span class="bf-aura a2"></span>
+            <span class="bf-icon">🦋</span>
+          </button>
+        </div>
+
+        <div class="butterfly-counter-row">
+          <span>Mariposas liberadas: <strong id="butterfly-count">0</strong></span>
+          <span class="bf-badge" id="bf-note-badge">Nota #1</span>
+        </div>
+
+        <div class="butterfly-quote-card">
+          <p id="butterfly-message">«Toca la mariposa de cristal para descubrir por qué eres lo más hermoso de mi vida...»</p>
+        </div>
+
+        <div class="butterfly-actions">
+          <button id="release-swarm-btn" class="rose-btn">✨ Soltar Enjambre de Mariposas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 4: NUESTRO LIBRO POP-UP & CARTA DE AMOR
+       ============================================================ -->
+  <div id="book-modal" class="music-modal" aria-hidden="true">
+    <div class="modal-scrim" data-close="book-modal"></div>
+    <div class="modal-surface book-surface">
+      <button class="modal-close-x" data-close="book-modal" aria-label="Cerrar">&times;</button>
+
+      <div class="book-header-bar">
+        <span class="modal-kicker">CUENTO ILUSTRADO DE JOSE PARA TI</span>
+        <h2>📖 El Libro de Nuestra Cajita</h2>
+        <div class="book-tabs" role="tablist">
+          <button class="book-tab active" data-page="0">I. Tu Luz</button>
+          <button class="book-tab" data-page="1">II. Lo Que Siento</button>
+          <button class="book-tab" data-page="2">III. Carta & Promesa</button>
+        </div>
+      </div>
+
+      <div class="book-pages-wrap">
+        <!-- Página 1 -->
+        <article class="book-page active" data-page-idx="0">
+          <div class="page-parchment">
+            <div class="page-ornament">🎠 ─── 🦋 ─── 🎠</div>
+            <h3 class="page-script-title">Cómo Llegaste a Mi Vida</h3>
+            <p>
+              Antes de ti, los días pasaban uno tras otro sin demasiado brillo. Pero llegaste tú, con tu forma tan dulce de hablar, tus ocurrencias, tu sonrisa preciosa y esa ternura tuya que me desarma por completo.
+            </p>
+            <p>
+              De pronto me descubrí esperando tus mensajes, sonriendo solo frente a la pantalla y guardando cada detallito tuyo como un tesoro. Sin hacer ruido, te volviste <strong>mi lugar favorito en el mundo</strong>.
+            </p>
+            <div class="page-nav-footer">
+              <span>Página 1 de 3</span>
+              <button class="primary-gold-btn book-next-btn" data-next="1">Siguiente Página →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Página 2 -->
+        <article class="book-page" data-page-idx="1">
+          <div class="page-parchment">
+            <div class="page-ornament">💎 ─── ❤️ ─── 💎</div>
+            <h3 class="page-script-title">Por Qué Te Amo Tanto</h3>
+            <p>
+              No te quiero solo por lo hermosa que eres por fuera —que me fascinas—; te amo por tu corazón, por cómo me haces sentir en paz, por la alegría que me das incluso en los días pesados y por lo bonito que brillas cuando eres tú misma.
+            </p>
+            <p>
+              Cada vez que pienso en el futuro, quiero verte ahí: riendo conmigo, compartiendo abrazos largos, coleccionando recuerdos nuevos y comprobando cada día que <strong>mi cariño por ti no tiene fin</strong>.
+            </p>
+            <div class="page-nav-footer">
+              <button class="ghost-btn book-prev-btn" data-prev="0">← Anterior</button>
+              <button class="primary-gold-btn book-next-btn" data-next="2">Leer Carta Final →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Página 3: Carta + Promesa -->
+        <article class="book-page" data-page-idx="2">
+          <div class="page-parchment">
+            <div class="page-ornament">🌹 ─── 🗝️ ─── 🌹</div>
+            <h3 class="page-script-title">Mi Niña Hermosa:</h3>
+            <p>
+              Hice esta <strong>Cajita de Música y Carrusel de Cristal</strong> para recordarte algo que quiero que nunca olvides: eres inmensamente amada, valorada y cuidada. Aunque te haga mil detalles más, ninguno alcanza para mostrarte todo lo que siento por ti.
+            </p>
+            <p>
+              Quiero seguir dándole cuerda a nuestra historia, haciéndote sonreír, consintiéndote mucho y demostrándote todos los días que <strong>te amo muchísimo más de lo que imaginas</strong>.
+            </p>
+
+            <div class="letter-sign">
+              Siempre tuyo, con todo mi amor,<br>
+              <span class="sign-script">Jose ❤️</span>
+            </div>
+
+            <div class="promise-box">
+              <p class="promise-question">🎠 ¿Me dejas seguir consintiéndote, cuidándote y enamorándote cada día más?</p>
+              <div class="promise-btns" id="promise-btns">
+                <button id="promise-yes-btn" class="promise-yes-btn">¡Sí, siempre contigo! ❤️</button>
+                <button id="promise-shy-btn" class="promise-shy-btn">Solo si me das muchos abrazos 🤭</button>
+              </div>
+              <div id="promise-confirmed" class="promise-confirmed hidden">
+                🦋✨ ¡Promesa sellada en nuestra Cajita de Cristal! Prepárate para que te ame y te consienta todos los días, mi niña hermosa ❤️
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 5: LLUVIA DE PÉTALOS & DESEOS ("TE AMO MUCHO MÁS")
+       ============================================================ -->
+  <div id="wish-modal" class="music-modal" aria-hidden="true">
+    <div class="modal-scrim" data-close="wish-modal"></div>
+    <div class="modal-surface wish-surface">
+      <button class="modal-close-x" data-close="wish-modal" aria-label="Cerrar">&times;</button>
+
+      <div class="modal-head">
+        <span class="modal-kicker">DESEO EN POLVO DE ORO</span>
+        <h2>🌸 Pétalos & Deseos de Amor</h2>
+        <p class="modal-sub">Escribe un deseo bonito para nosotros o suelta una lluvia de pétalos y frases de amor sobre el carrusel.</p>
+      </div>
+
+      <div class="wish-form">
+        <input id="wish-input" type="text" maxlength="85" placeholder="Escribe un deseo bonito para los dos..." autocomplete="off">
+        <div class="wish-presets">
+          <button class="wish-chip" data-wish="Que nuestras sonrisas nunca se apaguen ❤️">❤️ Sonrisas eternas</button>
+          <button class="wish-chip" data-wish="Mil abrazos juntos muy pronto 🦋">🦋 Mil abrazos</button>
+          <button class="wish-chip" data-wish="Amarnos muchísimo más cada día 🎠">🎠 Cada día más</button>
+        </div>
+        <div class="wish-btn-row">
+          <button id="send-wish-btn" class="primary-gold-btn">🌸 Enviar Deseo</button>
+          <button id="trigger-love-rain-btn" class="rose-btn">✨ Lluvia «Te Amo Mucho»</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Flotante -->
+  <div id="music-toast" class="music-toast" aria-live="polite"></div>
+
+  <!-- Música de Fondo -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="./musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="./three.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
